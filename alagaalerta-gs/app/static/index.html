@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AlagaAlerta · Painel de Privacidade</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill=%22%230b5fa5%22 d=%22M12 2.5c-3.6 4.6-6.5 8.4-6.5 11.6a6.5 6.5 0 0 0 13 0c0-3.2-2.9-7-6.5-11.6z%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="marca">
+      <svg viewBox="0 0 24 24" class="gota" aria-hidden="true"><path d="M12 2.5c-3.6 4.6-6.5 8.4-6.5 11.6a6.5 6.5 0 0 0 13 0c0-3.2-2.9-7-6.5-11.6z"/></svg>
+      <div>
+        <h1>AlagaAlerta</h1>
+        <p>Painel de privacidade do cidadão</p>
+      </div>
+    </div>
+    <div class="topo-dir">
+      <span id="selo-ia" class="selo">IA: carregando…</span>
+      <label class="chave"><input type="checkbox" id="visao-tecnica"> Visão técnica (auditoria)</label>
+    </div>
+  </header>
+
+  <main>
+    <section class="cartao destaque" id="destaque">
+      <div class="farol" aria-label="Farol de risco">
+        <span class="luz vermelho"></span>
+        <span class="luz amarelo"></span>
+        <span class="luz verde"></span>
+      </div>
+      <div class="destaque-texto">
+        <p class="rotulo">Situação dos seus dados agora</p>
+        <h2 id="status-titulo">Carregando…</h2>
+        <p id="status-mensagem" class="mensagem-grande"></p>
+        <p id="status-meta" class="meta"></p>
+        <div class="contagens">
+          <span class="chip verde"><b id="n-verde">0</b> protegidos</span>
+          <span class="chip amarelo"><b id="n-amarelo">0</b> vazamentos evitados</span>
+          <span class="chip vermelho"><b id="n-vermelho">0</b> riscos bloqueados</span>
+          <span class="meta">nas últimas 24 h</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="grade">
+      <section class="cartao">
+        <div class="cartao-topo">
+          <h3>O que aconteceu com seus dados</h3>
+          <span class="meta" id="atualizado"></span>
+        </div>
+        <ol id="lista-eventos" class="eventos"></ol>
+        <p id="vazio" class="vazio">Nenhum evento ainda. Use o laboratório de testes ao lado para gerar alguns.</p>
+      </section>
+
+      <aside class="coluna">
+        <section class="cartao">
+          <h3>Água nos pontos monitorados</h3>
+          <p class="meta">Sensores ultrassônicos ESP32 em bueiros e córregos</p>
+          <ul id="lista-bairros" class="bairros"></ul>
+        </section>
+
+        <section class="cartao lab">
+          <h3>Laboratório de testes</h3>
+          <p class="meta">Gera dados de teste e chama a API de verdade.</p>
+          <div class="botoes">
+            <button data-acao="cadastrar"><span class="n">1</span><span>Cadastrar morador de teste</span></button>
+            <button data-acao="relato"><span class="n">2</span><span>Enviar relato com telefone e saúde</span></button>
+            <button data-acao="sem-login" class="perigo"><span class="n">3</span><span>Ver cadastro <b>sem</b> login</span></button>
+            <button data-acao="com-login"><span class="n">4</span><span>Entrar e ver o cadastro</span></button>
+            <button data-acao="cpf-invalido"><span class="n">5</span><span>Cadastro com CPF inválido</span></button>
+            <button data-acao="vazamentos" class="perigo"><span class="n">6</span><span>Simular erros de desenvolvedor</span></button>
+            <button data-acao="limpar" class="fantasma">Limpar painel</button>
+          </div>
+          <pre id="console" class="console">Clique em um botão para ver a requisição e a resposta.</pre>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer>AlagaAlerta · Global Solution · Engenharia de Software · FIAP</footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>
